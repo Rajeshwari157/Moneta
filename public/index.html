@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONETA | Personal Finance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+    <section id="login-screen" class="auth-screen">
+        <div class="auth-brand">
+            <span class="brand-mark">M</span>
+            <span>moneta<span class="brand-dot">.</span></span>
+        </div>
+
+        <div class="auth-layout">
+            <div class="auth-intro">
+                <span class="eyebrow">PERSONAL FINANCE, MADE CLEAR</span>
+                <h1>Make every<br>rupee count.</h1>
+                <p>
+                    Keep track of your income, understand your spending
+                    and make informed financial decisions.
+                </p>
+            </div>
+
+            <div class="auth-card">
+                <h2>Welcome back</h2>
+                <p class="muted">Sign in to access your dashboard.</p>
+
+                <form id="login-form">
+                    <label for="login-email">Email address</label>
+                    <input type="email" id="login-email"
+                           placeholder="you@example.com" required>
+
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password"
+                           placeholder="Enter your password" required>
+
+                    <p id="login-error" class="form-error"></p>
+
+                    <button class="primary-button full-button" type="submit">
+                        Sign in
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    New to MONETA?
+                    <button type="button" id="show-signup">Create an account</button>
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SIGNUP -->
+    <section id="signup-screen" class="auth-screen" hidden>
+        <div class="auth-brand">
+            <span class="brand-mark">M</span>
+            <span>moneta<span class="brand-dot">.</span></span>
+        </div>
+
+        <div class="auth-layout">
+            <div class="auth-intro">
+                <span class="eyebrow">GET STARTED</span>
+                <h1>A clearer view<br>of your finances.</h1>
+                <p>
+                    Organise your transactions and build a better
+                    understanding of your money.
+                </p>
+            </div>
+
+            <div class="auth-card">
+                <h2>Create your account</h2>
+                <p class="muted">Enter your details to continue.</p>
+
+                <form id="signup-form">
+                    <label for="signup-name">Full name</label>
+                    <input type="text" id="signup-name"
+                           placeholder="Your name" required>
+
+                    <label for="signup-email">Email address</label>
+                    <input type="email" id="signup-email"
+                           placeholder="you@example.com" required>
+
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password"
+                           placeholder="Create a password"
+                           minlength="8" required>
+
+                    <label for="confirm-password">Confirm password</label>
+                    <input type="password" id="confirm-password"
+                           placeholder="Confirm your password"
+                           minlength="8" required>
+
+                    <p id="signup-error" class="form-error"></p>
+
+                    <button class="primary-button full-button" type="submit">
+                        Create account
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    Already registered?
+                    <button type="button" id="show-login">Sign in</button>
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- MAIN APPLICATION -->
+    <div class="app" id="dashboard-screen" hidden>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <a href="#dashboard" class="brand">
+                <span class="brand-mark">M</span>
+                <span>moneta<span class="brand-dot">.</span></span>
+            </a>
+
+            <p class="side-label">WORKSPACE</p>
+
+            <nav class="main-navigation">
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <span class="nav-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#transactions" class="nav-link" data-page="transactions">
+                    <span class="nav-icon">↕</span>
+                    <span>Transactions</span>
+                </a>
+
+                <a href="#analytics" class="nav-link" data-page="analytics">
+                    <span class="nav-icon">◷</span>
+                    <span>Analytics</span>
+                </a>
+
+                <div class="nav-divider"></div>
+
+                <p class="side-label">PREFERENCES</p>
+
+                <a href="#about" class="nav-link" data-page="about">
+                    <span class="nav-icon">ⓘ</span>
+                    <span>About Us</span>
+                </a>
+
+                <a href="#settings" class="nav-link" data-page="settings">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile-avatar" id="profile-avatar">M</div>
+
+                <div class="profile-details">
+                    <strong id="profile-name">My Account</strong>
+                    <small id="profile-email">Personal account</small>
+                </div>
+
+                <button type="button" class="logout-button"
+                        id="logout-button" title="Sign out">↗</button>
+            </div>
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- MAIN WORKSPACE: ALL THREE SECTIONS STAY TOGETHER -->
+            <div id="main-workspace">
+
+                <!-- DASHBOARD -->
+                <section id="dashboard" class="content-section">
+                    <header class="topbar">
+                        <div>
+                            <p class="eyebrow">YOUR FINANCIAL SPACE</p>
+                            <h1>Financial Overview</h1>
+                            <p class="subtitle">
+                                A clear picture of your money.
+                            </p>
+                        </div>
+
+                        <div class="month-control">
+    <label for="month-filter">SELECT MONTH</label>
+    <input type="month" id="month-filter">
+</div>
+                    </header>
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">MONTHLY SUMMARY</p>
+                            <h2 id="month-heading">Your Overview</h2>
+                        </div>
+                        <span class="live-label">
+                            <span class="status-dot"></span> Updated overview
+                        </span>
+                    </div>
+
+                    <div class="stats-grid">
+                        <article class="stat-card balance-card">
+                            <div class="stat-top">
+                                <span>Total balance</span>
+                                <span class="stat-symbol">₹</span>
+                            </div>
+                            <h2 id="balance">₹0.00</h2>
+                            <p>Income minus expenses and savings</p>
+                        </article>
+
+                        <article class="stat-card card-income">
+                            <div class="stat-top">
+                                <span>Total income</span>
+                                <span class="stat-symbol positive">↗</span>
+                            </div>
+                            <h2 id="income">₹0.00</h2>
+                            <p>Money received this month</p>
+                        </article>
+
+                        <article class="stat-card card-expense">
+                            <div class="stat-top">
+                                <span>Total expenses</span>
+                                <span class="stat-symbol negative">↘</span>
+                            </div>
+                            <h2 id="expense">₹0.00</h2>
+                            <p>Money spent this month</p>
+                        </article>
+
+                        <article class="stat-card card-savings">
+                            <div class="stat-top">
+                                <span>Savings</span>
+                                <span class="stat-symbol savings">◎</span>
+                            </div>
+                            <h2 id="savings">₹0.00</h2>
+                            <p id="savings-rate">Money set aside this month</p>
+                        </article>
+                    </div>
+
+                    <section class="comparison-panel">
+                        <div>
+                            <p class="eyebrow">MONTHLY COMPARISON</p>
+                            <h2>Previous month</h2>
+                            <p id="comparison-text">
+                                Add transactions to compare your spending.
+                            </p>
+                        </div>
+                        <strong id="comparison-value">--</strong>
+                    </section>
+
+                    <!-- ADD TRANSACTION -->
+                    <section id="add-transaction" class="panel form-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">RECORD YOUR MONEY</p>
+                                <h2 id="form-heading">Add transaction</h2>
+                            </div>
+                        </div>
+
+                        <form id="transaction-form" novalidate>
+                            <div class="form-grid">
+
+                                <div class="input-group">
+                                    <label for="amount">Amount</label>
+                                    <input type="number" id="amount"
+                                           placeholder="Type or use arrows (±1000)"
+                                           min="0" step="1000" required>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="type">Transaction type</label>
+                                    <select id="type">
+                                        <option value="expense">Expense</option>
+                                        <option value="income">Income</option>
+                                        <option value="savings">Savings</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="category">Category</label>
+                                    <select id="category">
+                                        <option value="Food">Food</option>
+                                        <option value="Travel">Travel</option>
+                                        <option value="Shopping">Shopping</option>
+                                        <option value="Bills">Bills</option>
+                                        <option value="Education">Education</option>
+                                        <option value="Health">Health</option>
+                                        <option value="Entertainment">Entertainment</option>
+                                        <option value="Salary">Salary</option>
+                                        <option value="Freelance">Freelance</option>
+                                        <option value="Savings">Savings</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="date">Transaction date</label>
+                                    <input type="date" id="date" required>
+                                    <small id="date-day-display"></small>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="primary-button"
+                                        id="submit-button">Add transaction</button>
+                                <button type="button" class="secondary-button"
+                                        id="cancel-edit" hidden>Cancel</button>
+                            </div>
+                        </form>
+                    </section>
+                </section>
+
+
+                <!-- TRANSACTIONS -->
+                <section id="transactions" class="content-section">
+                    <header class="page-header">
+                        <div>
+                            <p class="eyebrow">YOUR MONEY RECORDS</p>
+                            <h1>Transactions</h1>
+                            <p class="subtitle">
+                                Review and manage your financial activity.
+                            </p>
+                        </div>
+                    </header>
+
+                    <section class="panel history-panel">
+                        <div class="panel-heading history-heading">
+                            <div>
+                                <p class="eyebrow">TRANSACTION HISTORY</p>
+                                <h2>All transactions</h2>
+                            </div>
+                            <input type="search" id="search"
+                                   placeholder="Search transactions">
+                            <button type="button" class="secondary-button" id="export-csv">Export CSV</button>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>CATEGORY</th>
+                                        <th>DATE</th>
+                                        <th>TYPE</th>
+                                        <th>AMOUNT</th>
+                                        <th>ACTION</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transaction-list"></tbody>
+                            </table>
+                        </div>
+
+                        <p id="transaction-count" class="table-footer">
+                            0 transactions
+                        </p>
+                    </section>
+                </section>
+
+
+                <!-- ANALYTICS -->
+                <section id="analytics" class="content-section">
+                    <header class="page-header">
+                        <div>
+                            <p class="eyebrow">FINANCIAL INSIGHTS</p>
+                            <h1>Analytics</h1>
+                            <p class="subtitle">
+                                Understand your spending patterns.
+                            </p>
+                        </div>
+                    </header>
+
+                    <div class="analytics-grid">
+                        <article class="panel chart-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">EXPENSE DISTRIBUTION</p>
+                                    <h2>Spending categories</h2>
+                                </div>
+                            </div>
+                            <div id="category-chart" class="category-chart"></div>
+                        </article>
+
+                        <article class="panel chart-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">DAILY SPENDING TREND</p>
+                                    <h2>Daily expenses</h2>
+                                </div>
+                            </div>
+                            <div id="daily-chart" class="chart-area"></div>
+                        </article>
+
+                        <article class="panel chart-panel flow-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">MONEY FLOW</p>
+                                    <h2>Income, expenses and savings</h2>
+                                </div>
+                            </div>
+                            <div id="flow-chart" class="flow-chart"></div>
+                        </article>
+                    </div>
+                </section>
+
+            </div>
+
+
+            <!-- ABOUT US: SEPARATE PAGE -->
+            <section id="about-page" class="separate-page" hidden>
+                <header class="page-header">
+                    <div>
+                        <p class="eyebrow">GET TO KNOW MONETA</p>
+                        <h1>About Us</h1>
+                        <p class="subtitle">
+                            A simpler way to understand your finances.
+                        </p>
+                    </div>
+                </header>
+
+                <section class="panel about-hero">
+                    <p class="eyebrow">ABOUT MONETA</p>
+                    <h2>Clarity in every financial decision.</h2>
+                    <p>
+                        MONETA is a personal finance dashboard designed
+                        to make everyday money management easier. It brings
+                        income, expenses and financial activity together
+                        in one organised space.
+                    </p>
+                    <p>
+                        By turning transaction records into clear summaries
+                        and visual insights, MONETA helps users understand
+                        their spending habits and make more informed
+                        financial decisions.
+                    </p>
+                </section>
+
+                <div class="about-grid">
+                    <article class="panel about-card">
+                        <h2>Our purpose</h2>
+                        <p>
+                            Make it easier to record, review and understand
+                            everyday financial activity.
+                        </p>
+                    </article>
+
+                    <article class="panel about-card">
+                        <h2>Our approach</h2>
+                        <p>
+                            Present useful financial information through
+                            simple summaries, organised records and
+                            meaningful visual insights.
+                        </p>
+                    </article>
+                </div>
+
+                <section class="panel">
+                    <p class="eyebrow">WHAT YOU CAN DO</p>
+                    <h2>Designed for everyday money management</h2>
+
+                    <div class="feature-grid">
+                        <div class="feature-item">Track income and expenses</div>
+                        <div class="feature-item">Review monthly summaries</div>
+                        <div class="feature-item">Compare monthly spending</div>
+                        <div class="feature-item">Explore category-wise expenses</div>
+                        <div class="feature-item">View daily spending trends</div>
+                        <div class="feature-item">Manage transaction records</div>
+                    </div>
+                </section>
+            </section>
+
+
+            <!-- SETTINGS: SEPARATE PAGE -->
+            <section id="settings-page" class="separate-page" hidden>
+                <header class="page-header">
+                    <div>
+                        <p class="eyebrow">PERSONALISE YOUR EXPERIENCE</p>
+                        <h1>Settings</h1>
+                        <p class="subtitle">
+                            Manage your account and application preferences.
+                        </p>
+                    </div>
+                </header>
+
+                <section class="panel settings-section">
+                    <p class="eyebrow">YOUR ACCOUNT</p>
+                    <h2>Profile information</h2>
+
+                    <div class="settings-profile">
+                        <div class="profile-avatar large-avatar"
+                             id="settings-avatar">M</div>
+                        <div>
+                            <h3 id="settings-profile-name">My Account</h3>
+                            <p id="settings-profile-email">Personal account</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel settings-section">
+                    <p class="eyebrow">APPLICATION PREFERENCES</p>
+                    <h2>Preferences</h2>
+
+                    <div class="settings-row">
+                        <div>
+                            <strong>Currency</strong>
+                            <p>Choose your preferred display currency.</p>
+                        </div>
+                        <select id="currency-setting">
+                            <option value="INR">INR — Indian Rupee</option>
+                            <option value="USD">USD — US Dollar</option>
+                            <option value="EUR">EUR — Euro</option>
+                            <option value="GBP">GBP — British Pound</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-row">
+                        <div>
+                            <strong>Date format</strong>
+                            <p>Choose how dates appear in your records.</p>
+                        </div>
+                        <select id="date-format-setting">
+                            <option value="full">Friday, 06 November 2026</option>
+                            <option value="short">06 Nov 2026</option>
+                            <option value="numeric">06/11/2026</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="panel settings-section">
+                    <p class="eyebrow">PERSONALISE</p>
+                    <h2>Appearance</h2>
+
+                    <div class="settings-row">
+                        <div>
+                            <strong>Theme</strong>
+                            <p>Choose your preferred application theme.</p>
+                        </div>
+                        <select id="theme-setting">
+                            <option value="light">Light mode</option>
+                            <option value="dark">Dark mode</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="panel settings-section">
+                    <p class="eyebrow">ACCOUNT ACTIONS</p>
+                    <h2>Account</h2>
+
+                    <div class="settings-row">
+                        <div>
+                            <strong>Sign out</strong>
+                            <p>Return to the MONETA sign-in screen.</p>
+                        </div>
+                        <button type="button" class="secondary-button"
+                                id="settings-logout-button">Sign out</button>
+                    </div>
+                </section>
+            </section>
+
+            <footer class="app-footer">
+                <span>MONETA</span>
+                <span>Personal Finance Dashboard</span>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
