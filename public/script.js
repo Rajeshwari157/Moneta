@@ -209,6 +209,27 @@ transactionForm.addEventListener("submit", async function(event) {
         alert("Please select a transaction date.");
         return;
     }
+        // Warn if this month's spending and savings will cross income
+    if (transactionData.type !== "income") {
+        const monthKey = transactionData.transaction_date.slice(0, 7);
+        let income = 0;
+        let used = amount;
+
+        transactions.forEach(function(t) {
+            if (!t.date.startsWith(monthKey) || t.id === editingId) return;
+            if (t.type === "income") income += t.amount;
+            else used += t.amount;
+        });
+
+        if (used > income) {
+            const proceed = confirm(
+                "Your expenses and savings will be " +
+                formatCurrency(used - income) +
+                " more than your income this month. Save anyway?"
+            );
+            if (!proceed) return;
+        }
+    }
 
     try {
         if (editingId) {
