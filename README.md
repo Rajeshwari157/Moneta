@@ -19,10 +19,10 @@ Track income and expenses, see monthly summaries, category and daily spending ch
 ## Screenshots
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](Dashboard.png)
 
 ### Transactions
-![Transactions](screenshots/transactions.png)
+![Transactions](transaction.png)
 
 ### Analytics
-![Analytics](screenshots/analytics.png)
+![Analytics](analytics.png)
