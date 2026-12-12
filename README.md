@@ -16,3 +16,13 @@ Track income and expenses, see monthly summaries, category and daily spending ch
 - Add, edit, delete and search transactions
 - Monthly summary, previous-month comparison, category and daily charts
 - CSV export, currency/date-format settings, dark mode
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Transactions
+![Transactions](screenshots/transactions.png)
+
+### Analytics
+![Analytics](screenshots/analytics.png)
